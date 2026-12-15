@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sigma Ferragens — Gestão Financeira e Operacional</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar com identidade Sigma Ferragens -->
+    <aside class="sidebar">
+      <div class="sidebar-brand" id="btn-go-home" title="Ir para Menu Inicial">
+        <img src="../assets/logo-sigma.png" alt="Sigma Ferragens" class="brand-logo" />
+        <div class="brand-sub">Gestão Financeira Integrada</div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="nav-group">
+          <div class="nav-group-title">Principal</div>
+          <button class="nav-item active" data-view="menu">
+            <span class="nav-icon">🏠</span><span>Menu Inicial</span>
+          </button>
+          <button class="nav-item" data-view="dashboard">
+            <span class="nav-icon">📊</span><span>Dashboard</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-title">Financeiro</div>
+          <button class="nav-item" data-view="vendas">
+            <span class="nav-icon">🛒</span><span>Vendas</span>
+          </button>
+          <button class="nav-item" data-view="receber">
+            <span class="nav-icon">📥</span><span>Contas a Receber</span>
+          </button>
+          <button class="nav-item" data-view="pagar">
+            <span class="nav-icon">📤</span><span>Contas a Pagar</span>
+          </button>
+          <button class="nav-item" data-view="bancos">
+            <span class="nav-icon">🏦</span><span>Bancos e Contas</span>
+          </button>
+          <button class="nav-item" data-view="fluxo">
+            <span class="nav-icon">💹</span><span>Fluxo de Caixa</span>
+          </button>
+          <button class="nav-item" data-view="base-fc">
+            <span class="nav-icon">📒</span><span>Base Lançamentos FC</span>
+          </button>
+          <button class="nav-item" data-view="dre">
+            <span class="nav-icon">📑</span><span>DRE e Indicadores</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-title">Estoque &amp; Produção</div>
+          <button class="nav-item" data-view="produtos">
+            <span class="nav-icon">📦</span><span>Produtos e Estoque</span>
+          </button>
+          <button class="nav-item" data-view="insumos">
+            <span class="nav-icon">🔩</span><span>Insumos</span>
+          </button>
+          <button class="nav-item" data-view="ficha">
+            <span class="nav-icon">🧩</span><span>Ficha Técnica</span>
+          </button>
+          <button class="nav-item" data-view="movimentacao">
+            <span class="nav-icon">🔄</span><span>Movimentação Estoque</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-title">Cadastros</div>
+          <button class="nav-item" data-view="clientes">
+            <span class="nav-icon">👥</span><span>Clientes</span>
+          </button>
+          <button class="nav-item" data-view="fornecedores">
+            <span class="nav-icon">🏭</span><span>Fornecedores</span>
+          </button>
+          <button class="nav-item" data-view="plano-contas">
+            <span class="nav-icon">🗂️</span><span>Plano de Contas</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-sidebar-action" id="btn-backup-save" title="Exportar backup JSON">💾 Backup</button>
+        <button class="btn-sidebar-action" id="btn-backup-load" title="Restaurar backup JSON">📂 Restaurar</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-title-wrap">
+          <h1 id="page-title">Menu Inicial</h1>
+          <p id="page-subtitle">Navegação, Cadastros, Ficha Técnica, DRE Mensal, Automação e Indicadores</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-secondary" id="btn-back-menu" style="display:none;">◀ Menu Inicial</button>
+          <button class="btn btn-secondary" id="btn-recalc" title="Recalcular todos os indicadores">⚡ Atualizar</button>
+          <button class="btn btn-secondary" id="btn-export-csv" title="Exportar tabela atual para CSV (Excel)">📥 CSV</button>
+          <button class="btn btn-secondary" id="btn-export-pdf" title="Exportar tela atual em PDF">🖨️ PDF</button>
+          <button class="btn btn-primary" id="btn-quick-venda">🛒 Nova Venda</button>
+        </div>
+      </header>
+
+      <main class="content" id="main-content"></main>
+    </div>
+  </div>
+
+  <!-- Modal Container -->
+  <div class="modal-backdrop" id="modal-backdrop" style="display:none;">
+    <div class="modal-box" id="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-title">Modal</h3>
+        <button class="modal-close" id="modal-close">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script type="module" src="./renderer.js"></script>
+</body>
+</html>

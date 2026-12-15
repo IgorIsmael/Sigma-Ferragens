@@ -1,0 +1,14 @@
+{
+  "name": "sigma-ferragens-gestao",
+  "version": "1.0.0",
+  "description": "Sistema Desktop de Gestão Financeira e Operacional — Sigma Ferragens",
+  "main": "main.js",
+  "scripts": {
+    "start": "node launch.js"
+  },
+  "author": "Sigma Ferragens",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^45.7.0"
+  }
+}
